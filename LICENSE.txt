@@ -1,0 +1,29 @@
+PhishTriage
+Copyright (c) 2026 Shreesh Kallihal. All rights reserved.
+
+PhishTriage is proprietary software. The name PhishTriage, the source code,
+the detection rules and their weights, the user interface, the text, the icons
+and the other content of this extension are owned by Shreesh Kallihal.
+
+Permission is granted to install and use PhishTriage, as distributed through
+the Chrome Web Store or at https://phishtriage.company, for your own personal
+or business use, free of charge.
+
+You may not, without written permission from the owner:
+- copy, modify, translate or create derivative works from PhishTriage or any
+  part of it;
+- publish, redistribute, resell, rent or sublicense it, or upload it to any
+  store or website, under its own name or any other name;
+- remove or change this notice or any copyright, author or name notice;
+- use the name PhishTriage, or a confusingly similar name or logo, for another
+  product or service.
+
+Nothing in this notice limits rights that the law gives you and that cannot be
+excluded, including any right to reverse engineer for interoperability where
+the law allows it.
+
+PhishTriage is provided as it is, without warranty. To the extent the law
+allows, the owner is not liable for any loss from its use. See
+https://phishtriage.company/terms.html
+
+Contact: shreeshield07@gmail.com
