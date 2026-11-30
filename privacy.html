@@ -17,8 +17,8 @@ code{font-size:.92em;background:#e8edfb;padding:1px 5px;border-radius:5px}
 </head>
 <body><nav><a href="index.html">PhishTriage</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><main>
 <h1>PhishTriage privacy policy</h1>
-<p>Last updated: 28 November 2026</p>
-<p>PhishTriage is a browser extension that checks emails for phishing. It has a free plan and an optional paid plan called Pro. It is built so that your email never leaves your computer, on either plan.</p>
+<p>Last updated: 30 November 2026</p>
+<p>PhishTriage is a browser extension that checks emails for phishing. It is free to use. It is built so that your email never leaves your computer.</p>
 <h2>What PhishTriage reads</h2>
 <ul>
 <li>The source of an email you paste or drop into the PhishTriage window.</li>
@@ -28,38 +28,34 @@ code{font-size:.92em;background:#e8edfb;padding:1px 5px;border-radius:5px}
 <p>PhishTriage does not read your inbox, other emails, contacts or browsing history.</p>
 <h2>What PhishTriage sends</h2>
 <p>Nothing about your email, and nothing about your browsing. Every check, including the optional AI explanation, runs on your computer. PhishTriage has no server, no account, no analytics, no tracking and no advertising.</p>
-<p>There are two optional network requests, and both are off until you choose them:</p>
+<p>There is one optional network request, and it is off until you choose it:</p>
 <ol>
-<li><strong>Licence check (Pro only).</strong> If you buy Pro and enter your licence key in Settings, Chrome first asks your permission to let PhishTriage contact <code>api.polar.sh</code>. PhishTriage then sends Polar three things: the licence key, a random label for this install (for example "Chrome 3f9a1c2e") and PhishTriage's Polar organisation ID. It does this when you enter the key and then about every 3 days. No email text, address, link or browsing data is included. Like any website, Polar can see your IP address.</li>
 <li><strong>URLhaus (optional).</strong> If you turn on automatic URLhaus updates in Settings, PhishTriage downloads abuse.ch's public list of malware links every 6 hours. That request contains only the Auth-Key you entered and goes only to <code>urlhaus-api.abuse.ch</code>.</li>
 </ol>
-<h2>Buying Pro</h2>
-<p>Payments are handled by Polar, which is the seller of record for Pro. Polar collects your payment details, email address, billing country and the tax information it needs, and Polar's own privacy policy applies to that data (https://polar.sh/legal/privacy). The developer never receives your card details. The developer can see the order details Polar shows in its dashboard, such as your email address, country and amount paid, and uses them only to give support and process refunds.</p>
 <h2>AI explanations</h2>
 <p>The AI explanation uses Chrome's built-in Gemini Nano model. Chrome downloads that model and runs it on your computer. PhishTriage gives it the text of the email you are checking and shows what it writes, and nothing is sent to any server. The AI only explains. It cannot change the score or the verdict, which always come from the rules.</p>
 <h2>What PhishTriage stores</h2>
 <ul>
-<li>On your device, in the browser's extension storage: your settings, the threat lists you import or download, your URLhaus Auth-Key if you enter one, and your licence key and activation ID if you unlock Pro. These are deleted when you remove the extension.</li>
-<li>A daily check counter, on the free plan. To count 10 different emails a day, PhishTriage keeps the date and a short code (the first part of a SHA-256 hash) for each email you checked that day. The code cannot be turned back into the email, and the list starts again each day.</li>
+<li>On your device, in the browser's extension storage: your settings, the threat lists you import or download, your URLhaus Auth-Key if you enter one. These are deleted when you remove the extension.</li>
 <li>In memory only: your recent checks and their reports. They are cleared when you close the browser, or earlier if you choose <strong>Clear recent checks</strong>.</li>
 </ul>
 <h2>Who is responsible for what</h2>
 <ul>
-<li><strong>Polar</strong> is responsible for the data it collects when you buy Pro, such as payment details, billing country and tax records, and for the licence key service. Its privacy policy applies to that data.</li>
 <li><strong>The developer</strong> (Shreesh Kallihal, Dublin, Ireland) is responsible for the extension itself and for the small amount of data the developer receives directly, such as a support email you send.</li>
-<li><strong>Why this data is used.</strong> Checking a licence key, so that Pro works and keys are not shared beyond their limit, is needed to provide the Pro plan you bought. The optional licence and URLhaus requests only start after you give Chrome's permission. Support emails are used to answer you and are kept only as long as needed to help you and to handle any refund.</li>
+<li><strong>Why this data is used.</strong> The optional URLhaus request only starts after you give Chrome's permission. Support emails are used to answer you and are kept only as long as needed to help you.</li>
 </ul>
 <h2>Sharing</h2>
-<p>PhishTriage does not sell, share or transfer your data to anyone. The only outside services involved are Polar (for buying and unlocking Pro) and, if you turn it on, abuse.ch (for the URLhaus list), as described above.</p>
+<p>PhishTriage does not sell, share or transfer your data to anyone. The only outside service involved is abuse.ch, and only if you turn on the URLhaus list, as described above.</p>
 <h2>Your choices</h2>
 <ul>
-<li>Press <strong>Remove key</strong> in Settings to free the key and clear it from this computer.</li>
 <li>Remove the extension to delete everything it stored.</li>
-<li>To ask about, correct or delete the little personal data the developer holds (for example a support email you sent), write to the address below. Refunds and purchase records are handled by Polar.</li>
+<li>To ask about, correct or delete the little personal data the developer holds (for example a support email you sent), write to the address below.</li>
 <li>If you are in the EU you can complain to your data protection authority. In Ireland that is the Data Protection Commission (dataprotection.ie).</li>
 </ul>
 <h2>Chrome Web Store user data policy</h2>
 <p>The use of information received through this extension adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+<h2>If paid features are added</h2>
+<p>If a paid plan is ever added, this policy will be updated before it goes live, and the new data it involves (such as a licence key checked with the payment provider) will be explained here first.</p>
 <h2>Contact</h2>
 <p>Shreesh Kallihal, Dublin, Ireland. Email: shreeshield07@gmail.com</p>
 </main></body>
