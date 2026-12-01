@@ -4,15 +4,16 @@ The website for PhishTriage. Plain HTML, CSS and JavaScript with no build step, 
 
 © 2026 Shreesh Kallihal. All rights reserved. See `LICENSE.txt`.
 
-## When the extension goes live
+## Links
 
-Open `assets/main.js` and paste the Chrome Web Store link into the first setting:
+- Website: https://phishtriage.company
+- Chrome Web Store: https://chromewebstore.google.com/detail/gfbklmjfepdngamcgldplokmighlcfim
+- Plans and pricing: https://phishtriage.company/#plans
+- Privacy policy: https://phishtriage.company/privacy.html
+- Terms of use: https://phishtriage.company/terms.html
+- Support: shreeshield07@gmail.com
 
-```js
-const STORE_URL = "https://chromewebstore.google.com/detail/...";
-```
-
-Every "Add to Chrome" button then points to the store, and the status line changes to "Live on the Chrome Web Store."
+The store link lives in one place, the `STORE_URL` setting at the top of `assets/main.js`. Every "Add to Chrome" button on the site reads it.
 
 ## Files
 
