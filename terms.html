@@ -1,36 +1,116 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PhishTriage terms of use</title>
-<style>
-body{margin:0;background:#f3f5f8;color:#16203a;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:68ch;margin:0 auto;padding:48px 20px 80px}
-nav{max-width:68ch;margin:0 auto;padding:20px 20px 0;display:flex;gap:18px;font-size:15px}
-a{color:#2347c5}
-h1{font-size:34px;line-height:1.15;margin:0 0 8px}
-h2{font-size:21px;margin:34px 0 6px}
-code{font-size:.92em;background:#e8edfb;padding:1px 5px;border-radius:5px}
-@media (prefers-color-scheme:dark){body{background:#0f1420;color:#e6eaf2}a{color:#8fb0ff}code{background:#1f2a47}}
-</style>
+<meta name="description" content="The terms for using the free PhishTriage Chrome extension.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b1a33">
+<meta name="author" content="Shreesh Kallihal">
+<link rel="canonical" href="https://phishtriage.company/terms.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PhishTriage">
+<meta property="og:title" content="PhishTriage terms of use">
+<meta property="og:description" content="A free Chrome extension for Gmail. 27 rules you can read, one click, and your email never leaves your computer.">
+<meta property="og:url" content="https://phishtriage.company/terms.html">
+<meta property="og:image" content="https://phishtriage.company/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/boot.js"></script>
+<script src="assets/main.js" defer></script>
 </head>
-<body><nav><a href="index.html">PhishTriage</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><main>
-<h1>PhishTriage terms of use</h1>
-<p>Last updated: 30 November 2026</p>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head" data-head>
+  <a class="brand" href="index.html" aria-label="PhishTriage home">
+    <svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" stroke-width="1.5"/><circle cx="15" cy="15" r="8.5" stroke-width="1.5"/><circle class="dot" cx="15" cy="15" r="4"/></svg>
+    <span>PhishTriage</span>
+  </a>
+  <div class="head-actions">
+    <a class="btn ghost" href="index.html#get" data-store>Add to Chrome</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr">Menu</span><i aria-hidden="true"><span></span><span></span></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="index.html" data-close>Home</a>
+      <a href="index.html#how" data-close>How it works <small>four steps</small></a>
+      <a href="index.html#try" data-close>Spot the phish <small>a quick game</small></a>
+      <a href="index.html#rules" data-close>What it checks</a>
+      <a href="index.html#private" data-close>Privacy</a>
+      <a href="index.html#maker" data-close>Who made it</a>
+    </nav>
+    <div class="menu-foot">
+      <a href="index.html#get" data-store data-close>Add to Chrome</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section class="legal-hero" data-tone="dark">
+  <div class="wrap">
+    <h1 class="split" data-split>Terms of use</h1>
+    <p data-reveal>Last updated: 30 November 2026</p>
+  </div>
+</section>
+<section class="legal" data-tone="light">
+  <div class="wrap">
+    <aside aria-label="On this page"><nav aria-label="Sections"><a href="#use">Use</a>
+<a href="#ownership">Ownership</a>
+<a href="#what-phishtriage-is-and-is-not">What PhishTriage is, and is not</a>
+<a href="#liability">Liability</a>
+<a href="#changes-and-support">Changes and support</a>
+<a href="#governing-law">Governing law</a></nav></aside>
+    <article>
 <p>These terms cover the PhishTriage browser extension. PhishTriage is made by Shreesh Kallihal, Dublin, Ireland (the developer, contact: shreeshield07@gmail.com). PhishTriage is free to use. There is nothing to buy and no account to create.</p>
-<h2>Use</h2>
+<h2 id="use">Use</h2>
 <p>You may use PhishTriage for your own personal or business use at no charge, with no limit on the number of checks. Please do not copy it and sell it as your own, or use it in a way that breaks the law.</p>
-<h2>Ownership</h2>
+<h2 id="ownership">Ownership</h2>
 <p>PhishTriage, including its name, code, detection rules, design and text, is owned by Shreesh Kallihal and protected by copyright. All rights are reserved. You are given permission to use it, not to own it. You may not copy it, modify it, resell it, republish it under any name, or use the name PhishTriage or a confusingly similar name for another product. The licence notice that comes with the extension sets this out in full.</p>
-<h2>What PhishTriage is, and is not</h2>
+<h2 id="what-phishtriage-is-and-is-not">What PhishTriage is, and is not</h2>
 <p>PhishTriage points out warning signs and gives a score and a reason for each. It is an aid to your own judgement, not a guarantee. It can miss a phishing email and can flag a genuine one. Do not rely on it alone for decisions about money, accounts or security. The AI explanation is written by a small model on your computer and can be wrong. The score and the verdict never depend on it.</p>
-<h2>Liability</h2>
+<h2 id="liability">Liability</h2>
 <p>Nothing in these terms excludes or limits anything that cannot be excluded or limited by law. That includes liability for death or personal injury caused by negligence, for fraud, and your statutory consumer rights, such as the right to a product that works as described.</p>
-<p>Subject to that, PhishTriage is provided as it is. To the extent the law allows, the developer is not liable for losses that arise from a missed or mistaken verdict, or for indirect or business losses, and because PhishTriage is free, the developer's total liability for any claim relating to it is limited to the amount you paid for it, which is nothing.</p>
-<h2>Changes and support</h2>
+<p>Subject to that, PhishTriage is provided as it is. To the extent the law allows, the developer is not liable for losses that arise from a missed or mistaken verdict, or for indirect or business losses, and because PhishTriage is free, the developer’s total liability for any claim relating to it is limited to the amount you paid for it, which is nothing.</p>
+<h2 id="changes-and-support">Changes and support</h2>
 <p>I may update these terms, and I may add paid features in future. If I do, these terms will be updated first. For help, write to shreeshield07@gmail.com.</p>
-<h2>Governing law</h2>
+<h2 id="governing-law">Governing law</h2>
 <p>These terms are governed by the laws of Ireland. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live.</p>
-</main></body>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="foot" data-tone="dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="h3">See the tell. Then decide.</p>
+      <div><h4>Product</h4><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#try">Spot the phish</a></li><li><a href="index.html#rules">What it checks</a></li><li><a href="index.html#get" data-store>Add to Chrome</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="LICENSE.txt">Licence</a></li></ul></div>
+      <div><h4>Say hello</h4><ul><li><a href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="mailto:shreeshield07@gmail.com">shreeshield07@gmail.com</a></li></ul></div>
+    </div>
+    <p class="wordmark" aria-hidden="true">PhishTriage</p>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Shreesh Kallihal. All rights reserved.</span>
+      <span>Made in Dublin. No cookies, no tracking, not even on this website.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" role="status" data-toast></div>
+<div class="toast" role="status" data-toast></div>
+</body>
 </html>

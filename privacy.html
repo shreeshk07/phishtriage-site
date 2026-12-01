@@ -1,62 +1,149 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PhishTriage privacy policy</title>
-<style>
-body{margin:0;background:#f3f5f8;color:#16203a;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:68ch;margin:0 auto;padding:48px 20px 80px}
-nav{max-width:68ch;margin:0 auto;padding:20px 20px 0;display:flex;gap:18px;font-size:15px}
-a{color:#2347c5}
-h1{font-size:34px;line-height:1.15;margin:0 0 8px}
-h2{font-size:21px;margin:34px 0 6px}
-code{font-size:.92em;background:#e8edfb;padding:1px 5px;border-radius:5px}
-@media (prefers-color-scheme:dark){body{background:#0f1420;color:#e6eaf2}a{color:#8fb0ff}code{background:#1f2a47}}
-</style>
+<meta name="description" content="How PhishTriage handles your data: your email is checked on your computer and never sent anywhere.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b1a33">
+<meta name="author" content="Shreesh Kallihal">
+<link rel="canonical" href="https://phishtriage.company/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PhishTriage">
+<meta property="og:title" content="PhishTriage privacy policy">
+<meta property="og:description" content="A free Chrome extension for Gmail. 27 rules you can read, one click, and your email never leaves your computer.">
+<meta property="og:url" content="https://phishtriage.company/privacy.html">
+<meta property="og:image" content="https://phishtriage.company/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/boot.js"></script>
+<script src="assets/main.js" defer></script>
 </head>
-<body><nav><a href="index.html">PhishTriage</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><main>
-<h1>PhishTriage privacy policy</h1>
-<p>Last updated: 30 November 2026</p>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head" data-head>
+  <a class="brand" href="index.html" aria-label="PhishTriage home">
+    <svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" stroke-width="1.5"/><circle cx="15" cy="15" r="8.5" stroke-width="1.5"/><circle class="dot" cx="15" cy="15" r="4"/></svg>
+    <span>PhishTriage</span>
+  </a>
+  <div class="head-actions">
+    <a class="btn ghost" href="index.html#get" data-store>Add to Chrome</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr">Menu</span><i aria-hidden="true"><span></span><span></span></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="index.html" data-close>Home</a>
+      <a href="index.html#how" data-close>How it works <small>four steps</small></a>
+      <a href="index.html#try" data-close>Spot the phish <small>a quick game</small></a>
+      <a href="index.html#rules" data-close>What it checks</a>
+      <a href="index.html#private" data-close>Privacy</a>
+      <a href="index.html#maker" data-close>Who made it</a>
+    </nav>
+    <div class="menu-foot">
+      <a href="index.html#get" data-store data-close>Add to Chrome</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section class="legal-hero" data-tone="dark">
+  <div class="wrap">
+    <h1 class="split" data-split>Privacy policy</h1>
+    <p data-reveal>Last updated: 30 November 2026</p>
+  </div>
+</section>
+<section class="legal" data-tone="light">
+  <div class="wrap">
+    <aside aria-label="On this page"><nav aria-label="Sections"><a href="#what-phishtriage-reads">What PhishTriage reads</a>
+<a href="#what-phishtriage-sends">What PhishTriage sends</a>
+<a href="#ai-explanations">AI explanations</a>
+<a href="#what-phishtriage-stores">What PhishTriage stores</a>
+<a href="#who-is-responsible-for-what">Who is responsible for what</a>
+<a href="#sharing">Sharing</a>
+<a href="#your-choices">Your choices</a>
+<a href="#chrome-web-store-user-data-policy">Chrome Web Store user data policy</a>
+<a href="#if-paid-features-are-added">If paid features are added</a>
+<a href="#this-website">This website</a>
+<a href="#contact">Contact</a></nav></aside>
+    <article>
 <p>PhishTriage is a browser extension that checks emails for phishing. It is free to use. It is built so that your email never leaves your computer.</p>
-<h2>What PhishTriage reads</h2>
+<h2 id="what-phishtriage-reads">What PhishTriage reads</h2>
 <ul>
 <li>The source of an email you paste or drop into the PhishTriage window.</li>
-<li>In Gmail, when you click <strong>Check email</strong>: the original source of the email you have open. PhishTriage downloads it from Gmail with your existing Gmail session, the same file Gmail's "Download message" gives you.</li>
+<li>In Gmail, when you click <strong>Check email</strong>: the original source of the email you have open. PhishTriage downloads it from Gmail with your existing Gmail session, the same file Gmail’s "Download message" gives you.</li>
 <li>In Gmail, on the <strong>Show original</strong> page you open: the message shown on that page.</li>
 </ul>
 <p>PhishTriage does not read your inbox, other emails, contacts or browsing history.</p>
-<h2>What PhishTriage sends</h2>
+<h2 id="what-phishtriage-sends">What PhishTriage sends</h2>
 <p>Nothing about your email, and nothing about your browsing. Every check, including the optional AI explanation, runs on your computer. PhishTriage has no server, no account, no analytics, no tracking and no advertising.</p>
 <p>There is one optional network request, and it is off until you choose it:</p>
 <ol>
-<li><strong>URLhaus (optional).</strong> If you turn on automatic URLhaus updates in Settings, PhishTriage downloads abuse.ch's public list of malware links every 6 hours. That request contains only the Auth-Key you entered and goes only to <code>urlhaus-api.abuse.ch</code>.</li>
+<li><strong>URLhaus (optional).</strong> If you turn on automatic URLhaus updates in Settings, PhishTriage downloads abuse.ch’s public list of malware links every 6 hours. That request contains only the Auth-Key you entered and goes only to <code>urlhaus-api.abuse.ch</code>.</li>
 </ol>
-<h2>AI explanations</h2>
-<p>The AI explanation uses Chrome's built-in Gemini Nano model. Chrome downloads that model and runs it on your computer. PhishTriage gives it the text of the email you are checking and shows what it writes, and nothing is sent to any server. The AI only explains. It cannot change the score or the verdict, which always come from the rules.</p>
-<h2>What PhishTriage stores</h2>
+<h2 id="ai-explanations">AI explanations</h2>
+<p>The AI explanation uses Chrome’s built-in Gemini Nano model. Chrome downloads that model and runs it on your computer. PhishTriage gives it the text of the email you are checking and shows what it writes, and nothing is sent to any server. The AI only explains. It cannot change the score or the verdict, which always come from the rules.</p>
+<h2 id="what-phishtriage-stores">What PhishTriage stores</h2>
 <ul>
-<li>On your device, in the browser's extension storage: your settings, the threat lists you import or download, your URLhaus Auth-Key if you enter one. These are deleted when you remove the extension.</li>
+<li>On your device, in the browser’s extension storage: your settings, the threat lists you import or download, your URLhaus Auth-Key if you enter one. These are deleted when you remove the extension.</li>
 <li>In memory only: your recent checks and their reports. They are cleared when you close the browser, or earlier if you choose <strong>Clear recent checks</strong>.</li>
 </ul>
-<h2>Who is responsible for what</h2>
+<h2 id="who-is-responsible-for-what">Who is responsible for what</h2>
 <ul>
 <li><strong>The developer</strong> (Shreesh Kallihal, Dublin, Ireland) is responsible for the extension itself and for the small amount of data the developer receives directly, such as a support email you send.</li>
-<li><strong>Why this data is used.</strong> The optional URLhaus request only starts after you give Chrome's permission. Support emails are used to answer you and are kept only as long as needed to help you.</li>
+<li><strong>Why this data is used.</strong> The optional URLhaus request only starts after you give Chrome’s permission. Support emails are used to answer you and are kept only as long as needed to help you.</li>
 </ul>
-<h2>Sharing</h2>
+<h2 id="sharing">Sharing</h2>
 <p>PhishTriage does not sell, share or transfer your data to anyone. The only outside service involved is abuse.ch, and only if you turn on the URLhaus list, as described above.</p>
-<h2>Your choices</h2>
+<h2 id="your-choices">Your choices</h2>
 <ul>
 <li>Remove the extension to delete everything it stored.</li>
 <li>To ask about, correct or delete the little personal data the developer holds (for example a support email you sent), write to the address below.</li>
 <li>If you are in the EU you can complain to your data protection authority. In Ireland that is the Data Protection Commission (dataprotection.ie).</li>
 </ul>
-<h2>Chrome Web Store user data policy</h2>
+<h2 id="chrome-web-store-user-data-policy">Chrome Web Store user data policy</h2>
 <p>The use of information received through this extension adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
-<h2>If paid features are added</h2>
+<h2 id="if-paid-features-are-added">If paid features are added</h2>
 <p>If a paid plan is ever added, this policy will be updated before it goes live, and the new data it involves (such as a licence key checked with the payment provider) will be explained here first.</p>
-<h2>Contact</h2>
+<h2 id="this-website">This website</h2>
+<p>phishtriage.company has no cookies, no analytics and no trackers, and it loads nothing from other websites. Like any website, the company that hosts it receives your IP address and basic browser details so it can deliver the page and keep it secure, under its own privacy policy. The developer does not receive or keep that data.</p>
+<h2 id="contact">Contact</h2>
 <p>Shreesh Kallihal, Dublin, Ireland. Email: shreeshield07@gmail.com</p>
-</main></body>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="foot" data-tone="dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="h3">See the tell. Then decide.</p>
+      <div><h4>Product</h4><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#try">Spot the phish</a></li><li><a href="index.html#rules">What it checks</a></li><li><a href="index.html#get" data-store>Add to Chrome</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="LICENSE.txt">Licence</a></li></ul></div>
+      <div><h4>Say hello</h4><ul><li><a href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="mailto:shreeshield07@gmail.com">shreeshield07@gmail.com</a></li></ul></div>
+    </div>
+    <p class="wordmark" aria-hidden="true">PhishTriage</p>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Shreesh Kallihal. All rights reserved.</span>
+      <span>Made in Dublin. No cookies, no tracking, not even on this website.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" role="status" data-toast></div>
+<div class="toast" role="status" data-toast></div>
+</body>
 </html>

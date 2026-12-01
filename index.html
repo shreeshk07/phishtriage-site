@@ -1,153 +1,424 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhishTriage: check any email for phishing, on your own computer</title>
-<meta name="description" content="PhishTriage is a Chrome extension that checks the email open in Gmail for phishing with 27 explainable rules and shows why. Free to start. Your email never leaves your computer.">
-<style>
-:root{--ink:#0c1b2e;--bone:#f5f7f4;--signal:#e03a3e;--safe:#12806f}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bone);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-
-.top{background:var(--ink);color:var(--bone)}
-.top header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.brand{font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand i{width:22px;height:22px;border-radius:50% 50% 50% 4px;background:var(--signal);display:inline-block}
-.top nav{display:flex;gap:22px;font-size:15px}
-.top nav a{text-decoration:none;opacity:.85}
-.top nav a:hover{opacity:1;text-decoration:underline}
-
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:44px 0 84px}
-h1{font-size:54px;line-height:1.04;letter-spacing:-.02em;margin:0 0 20px;font-weight:700}
-.lead{font-size:20px;margin:0 0 30px;max-width:44ch;color:#d3dbe4}
-.btn{display:inline-block;background:var(--signal);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:8px;border:2px solid var(--signal)}
-.btn:hover{background:#c92e32;border-color:#c92e32}
-.btn.line{background:transparent;color:inherit;border-color:currentColor;margin-left:10px}
-.btn.line:hover{background:rgba(255,255,255,.1)}
-
-.mail{background:var(--bone);color:var(--ink);border-radius:12px;padding:0;box-shadow:0 40px 80px -30px #000;overflow:hidden;font-size:15px}
-.mail .bar{display:flex;justify-content:space-between;align-items:center;background:var(--signal);color:#fff;padding:12px 16px;font-weight:700}
-.mail .bar span{font-weight:600;font-size:13px;background:#fff;color:var(--signal);padding:2px 10px;border-radius:99px}
-.mail .body{padding:16px 18px 6px}
-.mail dl{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px}
-.mail dt{color:#5b6b7e}
-.mail dd{margin:0}
-.mail p{margin:0 0 12px}
-mark{background:transparent;color:inherit;text-decoration:underline wavy var(--signal);text-underline-offset:4px;text-decoration-thickness:2px}
-.why{border-top:1px solid #d6ddd8;padding:14px 18px 16px;font-size:14px}
-.why b{display:block;margin-bottom:6px}
-.why ul{margin:0;padding:0;list-style:none}
-.why li{padding:5px 0 5px 22px;position:relative}
-.why li:before{content:"";position:absolute;left:2px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--signal)}
-
-.band{padding:76px 0 8px}
-h2{font-size:34px;line-height:1.12;letter-spacing:-.015em;margin:0 0 12px}
-.sub{max-width:58ch;margin:0 0 34px;color:#3c4d60}
-.points{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
-.points div{padding:22px 24px 26px 0}
-.points div+div{padding-left:24px;border-left:1px solid #c4cdc8}
-.points h3{margin:0 0 8px;font-size:20px}
-.points p{margin:0;color:#3c4d60;font-size:16px}
-
-.private{margin-top:76px;background:var(--safe);color:#fff}
-.private .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:54px;padding-bottom:54px;align-items:start}
-.private h2{margin:0}
-.private ul{margin:0;padding:0;list-style:none;font-size:18px}
-.private li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.35)}
-.private li:last-child{border:0}
-
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0 0 20px}
-.plan{border:2px solid var(--ink);border-radius:12px;padding:24px;background:#fff;display:flex;flex-direction:column}
-.plan.pick{background:var(--ink);color:var(--bone)}
-.plan h3{margin:0;font-size:19px}
-.price{font-size:44px;font-weight:800;margin:6px 0 2px;letter-spacing:-.02em}
-.price small{font-size:15px;font-weight:600;opacity:.75}
-.plan ul{padding-left:20px;margin:12px 0 22px;font-size:15.5px;flex:1}
-.plan li{margin-bottom:4px}
-.plan .btn{text-align:center}
-.plan:not(.pick) .btn{background:var(--ink);border-color:var(--ink)}
-.plan:not(.pick) .btn:hover{background:#1c3250}
-.fine{color:#3c4d60;font-size:14.5px;margin:0;max-width:72ch}
-#get{padding:60px 0 70px}
-.get{border:2px dashed var(--ink);border-radius:12px;padding:26px}
-.get p{margin:0}
-footer{background:var(--ink);color:#c9d3de;font-size:14.5px}
-footer .wrap{display:flex;gap:22px;flex-wrap:wrap;padding-top:26px;padding-bottom:30px}
-footer a{color:var(--bone)}
-
-@media (max-width:860px){
- .hero,.private .wrap{grid-template-columns:1fr}
- h1{font-size:40px}
- .points,.plans{grid-template-columns:1fr}
- .points div+div{padding-left:0;border-left:0;border-top:1px solid #c4cdc8}
- .btn.line{margin:10px 0 0}
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PhishTriage | See the tell in every phishing email</title>
+<meta name="description" content="PhishTriage is a free Chrome extension that checks the email open in Gmail for phishing, shows you the reasons in plain words, and never sends your email anywhere.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b1a33">
+<meta name="author" content="Shreesh Kallihal">
+<link rel="canonical" href="https://phishtriage.company/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PhishTriage">
+<meta property="og:title" content="PhishTriage: see the tell in every phishing email">
+<meta property="og:description" content="A free Chrome extension for Gmail. 27 rules you can read, one click, and your email never leaves your computer.">
+<meta property="og:url" content="https://phishtriage.company/">
+<meta property="og:image" content="https://phishtriage.company/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/boot.js"></script>
+<script src="assets/main.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PhishTriage","applicationCategory":"SecurityApplication","operatingSystem":"Chrome (Windows, macOS, Linux, ChromeOS)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://phishtriage.company/","author":{"@type":"Person","name":"Shreesh Kallihal","url":"https://www.linkedin.com/in/shreeshk/"}}
+</script>
 </head>
 <body>
-<div class="top">
-<div class="wrap">
-<header><a class="brand" href="/"><i aria-hidden="true"></i>PhishTriage</a><nav><a href="#get">Get it</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:shreeshield07@gmail.com">Support</a></nav></header>
-<section class="hero">
-  <div>
-    <h1 class="serif">Is this email phishing? See the reasons, not just a score.</h1>
-    <p class="lead">PhishTriage checks the email open in Gmail and tells you what looks wrong and why. It runs on your computer, so your email stays with you.</p>
-    <a class="btn" href="#get">Add to Chrome</a><a class="btn line" href="#how">How it works</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-in">
+    <svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="50"/><circle cx="54" cy="54" r="36"/><circle cx="54" cy="54" r="22"/><circle class="core" cx="54" cy="54" r="9"/></svg>
+    <p data-loader-text>Checking this page</p>
   </div>
-  <div class="mail" role="img" aria-label="Example of a phishing email in Gmail with the problems marked and a list of reasons">
-    <div class="bar">High risk <span>4 rules fired</span></div>
-    <div class="body">
-      <dl><dt>From</dt><dd>PayPal Support &lt;<mark>help@paypa1-secure.com</mark>&gt;</dd><dt>Reply-To</dt><dd><mark>recovery@mail-desk.ru</mark></dd><dt>Subject</dt><dd>Your account will be closed today</dd></dl>
-      <p>We noticed unusual activity. <mark>Confirm your identity within 24 hours</mark> or access will be limited.</p>
-      <p><mark>Verify my account now</mark></p>
-    </div>
-    <div class="why"><b>Why PhishTriage flagged it</b>
-      <ul><li>Sender domain imitates paypal.com</li><li>Reply-To goes to a different domain</li><li>Link leads to paypa1-secure.com/login</li><li>Urgent deadline wording</li></ul>
-    </div>
-  </div>
-</section>
-</div>
 </div>
 
-<main>
-<section class="band wrap" aria-labelledby="how">
-  <h2 id="how" class="serif">A second opinion you can read in five seconds.</h2>
-  <p class="sub">Most checkers give a number and ask you to trust it. PhishTriage lists the exact things it found, so you can judge for yourself.</p>
-  <div class="points">
-    <div><h3>27 rules you can read</h3><p>Sender checks, lookalike domains, risky links, pressure wording and dangerous attachments. Every warning says what it found.</p></div>
-    <div><h3>Links marked in the email</h3><p>Risky links get a red underline in Gmail. Hover to see where the link really goes.</p></div>
-    <div><h3>Plain explanation</h3><p>An AI summary of the findings, written on your own computer, in words you can act on.</p></div>
+<header class="head" data-head>
+  <a class="brand" href="./" aria-label="PhishTriage home">
+    <svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" stroke-width="1.5"/><circle cx="15" cy="15" r="8.5" stroke-width="1.5"/><circle class="dot" cx="15" cy="15" r="4"/></svg>
+    <span>PhishTriage</span>
+  </a>
+  <div class="head-actions">
+    <a class="btn ghost" href="#get" data-store>Add to Chrome</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr">Menu</span><i aria-hidden="true"><span></span><span></span></i></button>
   </div>
-</section>
+</header>
 
-<section class="private" aria-labelledby="priv">
+<div class="menu" id="menu" data-menu>
   <div class="wrap">
-    <h2 id="priv" class="serif">Your email never leaves your computer.</h2>
-    <ul><li>No account to create</li><li>No server of ours reads your mail</li><li>No tracking or advertising</li><li>Checks and the AI summary run locally</li></ul>
+    <nav aria-label="Main">
+      <a href="#top" data-close>Home</a>
+      <a href="#how" data-close>How it works <small>four steps</small></a>
+      <a href="#try" data-close>Spot the phish <small>a quick game</small></a>
+      <a href="#rules" data-close>What it checks</a>
+      <a href="#private" data-close>Privacy</a>
+      <a href="#maker" data-close>Who made it</a>
+    </nav>
+    <div class="menu-foot">
+      <a href="#get" data-store data-close>Add to Chrome</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ======================================================= hero -->
+<section class="hero" id="top" data-tone="dark">
+  <svg class="hero-rings" viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="38"/><circle cx="62" cy="44" r="27"/><circle cx="44" cy="58" r="18"/></g></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="tag" data-reveal>Free Chrome extension for Gmail</p>
+      <h1 class="split" data-split><span class="line">Every phish has a tell.</span> <span class="line">We show you where.</span></h1>
+      <p class="lede" data-reveal data-d=".35">PhishTriage reads the email you have open, finds the warning signs a scammer hopes you’ll miss, and tells you in plain words whether to trust it. All of it happens on your own computer.</p>
+      <div class="hero-cta" data-reveal data-d=".5">
+        <a class="btn" href="#get" data-store><i class="ring" aria-hidden="true"></i>Add to Chrome</a>
+        <a class="btn ghost" href="#try">Try the game</a>
+      </div>
+    </div>
+
+    <figure class="specimen" data-lens data-reveal data-d=".25">
+      <div class="mail surface">
+        <div class="mail-top"><span class="avatar">HB</span><div class="who"><b>Harbour Bank Security</b><span>to me</span></div><span class="when">9:41</span></div>
+        <p class="subj">Your account has been placed on hold</p>
+        <p class="auth">Inbox</p>
+        <p>Dear customer, we were unable to verify a recent card payment. To avoid permanent suspension, please confirm your details within 24 hours.</p>
+        <span class="cta">Verify my account</span>
+        <p class="help">Need help? Visit <u>harbourbank.ie/help</u></p>
+      </div>
+      <div class="mail truth" aria-hidden="true">
+        <div class="mail-top"><span class="avatar">!</span><div class="who"><b>Harbour Bank Security</b><span class="flagged">alerts@harb0urbank-secure.top</span></div><span class="verdict-pill">Phishing</span></div>
+        <p class="subj">Your account has been placed on hold</p>
+        <p class="auth"><span class="flagged">SPF fail, DMARC fail</span> <span class="note">Not really the bank</span></p>
+        <p>Dear customer, we were unable to verify a recent card payment. To avoid permanent suspension, please confirm your details <span class="flagged">within 24 hours</span>. <span class="note">Pressure</span></p>
+        <span class="cta">185.44.12.7/hb/login</span> <span class="note">Bare IP link</span>
+        <p class="help">Need help? Visit <u class="flagged">bit.ly/3hBx9Qe</u> <span class="note">Hidden destination</span></p>
+      </div>
+      <p class="sr">Under the lens, the email shows what is really there: the sender is alerts@harb0urbank-secure.top with a zero in place of the o, SPF and DMARC both fail, the deadline is there to rush you, the button goes to a bare IP address, and the help link is a shortener that hides where it leads.</p>
+
+      <div class="lens" aria-hidden="true"></div>
+      <figcaption class="lens-hint" data-lens-hint>Move the lens over the email</figcaption>
+    </figure>
+  </div>
+  <div class="hero-foot" aria-hidden="true">
+    <span class="scroll-cue"><i></i>Scroll</span>
+    <span class="note-right">Made in Dublin</span>
   </div>
 </section>
 
-<section id="free" class="band wrap">
-  <h2 class="serif">Free. No limits, no account.</h2>
-  <p class="sub">Every check, the full report and the AI explanation are free at launch. Nothing to sign up for and nothing to pay.</p>
-  <div class="points">
-    <div><h3>Unlimited checks</h3><p>Check as many emails as you like, as often as you like.</p></div>
-    <div><h3>Full report</h3><p>Every link, attachment and rule that fired, with a reason for each.</p></div>
-    <div><h3>AI explanation</h3><p>A plain English explanation from Chrome's built in model, on your computer.</p></div>
+<!-- ======================================================= statement -->
+<section class="statement" data-tone="light">
+  <div class="wrap">
+    <p class="fill" data-fill>Most phishing doesn’t look like phishing. It looks like your bank, your boss, a parcel you’re waiting for. PhishTriage looks past the logo and the polite wording, at the <span class="red">things a scammer can’t easily fake.</span></p>
+    <div class="statement-foot" data-reveal>
+      <svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" stroke-width="1.5"/><circle cx="15" cy="15" r="8.5" stroke-width="1.5"/><circle class="dot" cx="15" cy="15" r="4"/></svg>
+      <p>The sender’s real address. Whether the mail server was allowed to send it. Where every link actually goes. Whether the words are built to rush you.</p>
+    </div>
   </div>
 </section>
 
-<section id="get" class="wrap">
-  <div class="get"><h2 class="serif">Get PhishTriage</h2><p>PhishTriage is coming to the Chrome Web Store. The install button will appear here the day it is live.</p></div>
+<!-- ======================================================= facts -->
+<section class="facts" data-facts data-tone="dark" aria-label="PhishTriage in numbers">
+  <div class="facts-stick">
+    <div class="wrap facts-grid">
+      <div class="facts-lens-wrap">
+        <div class="facts-lens glass" data-facts-lens></div>
+        <div class="facts-num" aria-hidden="true"><span class="on">27</span><span>1</span><span>0</span><span>€0</span></div>
+      </div>
+      <div>
+        <h2 class="split" data-split>Small numbers, on purpose.</h2>
+        <ol class="facts-list" data-facts-list>
+          <li class="on"><b>27 rules you can read</b><span>Every warning names exactly what it found. No mystery score, no black box.</span></li>
+          <li><b>1 click, inside Gmail</b><span>Open an email, press Check email, and the answer slides in beside it in about a second.</span></li>
+          <li><b>0 servers</b><span>There’s nowhere for your email to go. The checks and the AI explanation run on your computer.</span></li>
+          <li><b>€0, no limit, no account</b><span>Check as many emails as you like. Nothing to sign up for.</span></li>
+        </ol>
+        <div class="facts-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- ======================================================= how -->
+<section class="sec" id="how" data-tone="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="split" data-split>From doubt to decision in four steps.</h2>
+      <p class="lede" data-reveal>No settings to learn first. If you can open an email, you already know how to use it.</p>
+    </div>
+    <ol class="steps">
+      <li class="step" data-reveal>
+        <span class="step-n" aria-hidden="true">1</span>
+        <div class="vignette" aria-hidden="true"><div class="v-inbox"><div><i></i>Team lunch on Friday</div><div class="pick"><i></i>Your account is on hold</div><div><i></i>Your weekly summary</div></div></div>
+        <h3>Open the email</h3>
+        <p>Any email in Gmail. The one from “your bank”, the invoice you weren’t expecting, the parcel that needs a fee.</p>
+      </li>
+      <li class="step" data-reveal data-d=".08">
+        <span class="step-n" aria-hidden="true">2</span>
+        <div class="vignette" aria-hidden="true"><div class="v-button"><div class="v-bar"><i></i><i></i><b>Check email</b></div><svg class="v-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L9.5 19z" fill="#0b1a33" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+        <h3>Press Check email</h3>
+        <p>The button sits in Gmail’s top bar. About a second later a short panel slides in beside the message.</p>
+      </li>
+      <li class="step" data-reveal data-d=".16">
+        <span class="step-n" aria-hidden="true">3</span>
+        <div class="vignette" aria-hidden="true"><div class="v-panel"><div class="vp-top"><b>Phishing</b><span>183</span></div><ul><li>Sender domain imitates a bank</li><li>Button goes to a bare IP</li><li>Deadline to rush you</li></ul></div></div>
+        <h3>Read the why</h3>
+        <p>A verdict from Low risk to Phishing, with the reasons behind it. Risky links get a red underline in the email itself.</p>
+      </li>
+      <li class="step" data-reveal data-d=".24">
+        <span class="step-n" aria-hidden="true">4</span>
+        <div class="vignette" aria-hidden="true"><div class="v-todo"><div>Don’t click the links</div><div>Report it as phishing</div><div>Call the bank on a number you trust</div></div></div>
+        <h3>Do the right thing</h3>
+        <p>Every verdict comes with what to do now, in plain words. Report it, delete it, or check with the sender another way.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================================================= game -->
+<section class="sec mint" id="try" data-tone="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="split" data-split>Think you’d catch it?</h2>
+      <p class="lede" data-reveal>This email has five things wrong with it. Click each one you spot, then let PhishTriage check your work. Be honest, nobody’s watching.</p>
+    </div>
+    <div class="game" data-game>
+      <div class="game-mail" data-reveal>
+        <div class="game-scan" aria-hidden="true"></div>
+        <div class="mail-top"><span class="avatar">SP</span><div class="who"><b>Swiftpost Ireland</b><span><span class="spot" role="button" tabindex="0" data-flag="sender">no-reply@swiftp0st-ie.com</span></span></div><span class="when">Today, 07:12</span></div>
+        <p class="hidden-head"><b>Hidden in the headers:</b> Reply-To is billing@quickpay-help.top, and SPF failed for swiftpost.ie.</p>
+        <p class="subj">Your parcel is on hold: customs fee due</p>
+        <p>Hi, your parcel SP48211IE is waiting at our Dublin depot. <span class="spot" role="button" tabindex="0" data-flag="pay">A customs fee of €1.99 must be paid</span> before we can deliver it.</p>
+        <p>If the fee is not paid <span class="spot" role="button" tabindex="0" data-flag="rush">within 12 hours</span>, your parcel will be returned to the sender.</p>
+        <button class="cta spot" type="button" data-flag="link">Pay €1.99 and track</button>
+        <div><button class="attach spot" type="button" data-flag="file">Delivery_Label.html</button></div>
+      </div>
+      <div class="game-side">
+        <div class="score" aria-live="polite"><b data-found>0</b><span>of 5 spotted</span></div>
+        <ul class="clues" data-clues aria-live="polite"></ul>
+        <div class="result" data-result>
+          <svg class="stamp" viewBox="0 0 160 160" aria-hidden="true">
+            <defs><path id="arc" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
+            <circle cx="80" cy="80" r="74" stroke-width="3"/><circle cx="80" cy="80" r="46" stroke-width="1.5"/>
+            <text font-size="11.5" font-weight="600" letter-spacing="2.2"><textPath href="#arc">checked on this device · checked on this device ·</textPath></text>
+            <text class="big" x="80" y="88" text-anchor="middle" data-stamp-num>183</text>
+            <text x="80" y="108" text-anchor="middle" font-size="13" font-weight="700">Phishing</text>
+          </svg>
+          <p data-result-text></p>
+        </div>
+        <div class="game-actions">
+          <button class="btn ink" type="button" data-check>Check it with PhishTriage</button>
+          <button class="btn ghost" type="button" data-reset hidden>Try again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= rules -->
+<section class="sec dark" id="rules" data-tone="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="split" data-split>27 rules. Four places scammers slip up.</h2>
+      <p class="lede" data-reveal>Built on the rule engine from an MSc cybersecurity research project. Pick a place to see what PhishTriage looks for.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="What PhishTriage checks" data-tabs>
+      <button class="tab" role="tab" id="t-sender" aria-controls="p-sender" aria-selected="true" type="button">The sender</button>
+      <button class="tab" role="tab" id="t-headers" aria-controls="p-headers" aria-selected="false" tabindex="-1" type="button">The headers</button>
+      <button class="tab" role="tab" id="t-links" aria-controls="p-links" aria-selected="false" tabindex="-1" type="button">The links</button>
+      <button class="tab" role="tab" id="t-words" aria-controls="p-words" aria-selected="false" tabindex="-1" type="button">Words and files</button>
+    </div>
+    <div class="panels">
+      <div class="panel" role="tabpanel" id="p-sender" aria-labelledby="t-sender" tabindex="0">
+        <div class="panel-intro"><p class="h3">Who really sent it?</p><p>The name at the top is just text anyone can type. PhishTriage checks the proof underneath.</p><div class="panel-orb glass" aria-hidden="true"></div></div>
+        <ul class="rules">
+          <li class="rule"><b>SPF, DKIM and DMARC</b><span>Was the mail server allowed to send for this domain, and was the message signed by it?</span></li>
+          <li class="rule"><b>Alignment with the From address</b><span>Do those passes actually belong to the domain you see, or to some other one?</span></li>
+          <li class="rule"><b>Brand in the display name</b><span>“Your Bank Support” written in the name, while the address is somewhere else entirely.</span></li>
+          <li class="rule"><b>Lookalike sender domain</b><span>A zero for an o, an extra word, a different ending. Close enough to fool a quick glance.</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-headers" aria-labelledby="t-headers" tabindex="0" hidden>
+        <div class="panel-intro"><p class="h3">Where would your reply go?</p><p>Headers are the envelope of an email. Most people never see them. Scammers count on that.</p><div class="panel-orb glass" aria-hidden="true"></div></div>
+        <ul class="rules">
+          <li class="rule"><b>Reply-To that goes elsewhere</b><span>You answer "the bank", and your reply lands in a stranger’s inbox.</span></li>
+          <li class="rule"><b>Return-Path mismatch</b><span>Bounces go to a different domain from the one in the From line.</span></li>
+          <li class="rule"><b>Missing mail program details</b><span>Real services leave consistent fingerprints. Bulk phishing kits often don’t.</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-links" aria-labelledby="t-links" tabindex="0" hidden>
+        <div class="panel-intro"><p class="h3">Where does it really go?</p><p>The words on a button can say anything. PhishTriage reads the address behind it, and marks risky ones in red right inside Gmail.</p><div class="panel-orb glass" aria-hidden="true"></div></div>
+        <ul class="rules">
+          <li class="rule"><b>Bare IP address links</b><span>No name at all, just numbers. Real companies don’t send you there.</span></li>
+          <li class="rule"><b>Lookalike characters</b><span>Letters from other alphabets that look identical to ours.</span></li>
+          <li class="rule"><b>Fake brand subdomains</b><span>yourbank.ie.something-else.xyz, where the real owner is the last part.</span></li>
+          <li class="rule"><b>Shorteners and hidden redirects</b><span>Links that hide the destination until you’ve already clicked.</span></li>
+          <li class="rule"><b>Very long links</b><span>Padding used to push the real domain out of sight.</span></li>
+          <li class="rule"><b>Links on a threat list</b><span>Checked against abuse.ch URLhaus or a list you import, on your computer.</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-words" aria-labelledby="t-words" tabindex="0" hidden>
+        <div class="panel-intro"><p class="h3">What is it asking you to do?</p><p>Pressure, secrecy and a request for something valuable. The pattern repeats in almost every scam.</p><div class="panel-orb glass" aria-hidden="true"></div></div>
+        <ul class="rules">
+          <li class="rule"><b>Urgency and threats</b><span>“Within 24 hours”, “or your account will be closed”.</span></li>
+          <li class="rule"><b>Requests for passwords or payment</b><span>No real service asks you to confirm your card by email.</span></li>
+          <li class="rule"><b>Risky attachments</b><span>HTML files, scripts and macro documents that can open a fake login page.</span></li>
+          <li class="rule"><b>Hidden text</b><span>White on white, tiny fonts, words planted to fool filters.</span></li>
+          <li class="rule"><b>Link text that points somewhere else</b><span>It says one website and goes to another.</span></li>
+          <li class="rule"><b>Known lure subjects</b><span>Invoices, parcels, password expiry, payroll changes.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rules-foot" data-reveal>
+      <p class="h3">Every rule is listed, with its weight, in Settings.</p>
+      <p>If PhishTriage calls something suspicious, you can see exactly which rules fired and how much each one counted. You stay the judge. It just makes sure you have the evidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= privacy -->
+<section class="sec mint" id="private" data-tone="light">
+  <div class="wrap">
+    <div class="privacy">
+      <div>
+        <h2 class="split" data-split>Your email never leaves your computer.</h2>
+        <ul data-reveal>
+          <li>No account to create <span>none</span></li>
+          <li>Servers that read your mail <span>none</span></li>
+          <li>Tracking or advertising <span>none</span></li>
+          <li>Where the checks and AI run <span>your computer</span></li>
+        </ul>
+      </div>
+      <div class="wall" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <rect class="zone" x="10" y="90" width="190" height="220" rx="28"/>
+          <text x="34" y="128">Your computer</text>
+          <text class="sub" x="34" y="148">email, rules and AI</text>
+          <rect x="40" y="186" width="92" height="64" rx="10" fill="#0b1a33"/>
+          <path d="M40 196 l46 30 l46 -30" fill="none" stroke="#eef3f0" stroke-width="2"/>
+          <circle class="packet" cx="152" cy="218" r="9"/>
+          <line class="glass-wall" x1="236" y1="70" x2="236" y2="330"/>
+          <path class="cloud" d="M300 250 a34 34 0 0 1 4 -68 a44 44 0 0 1 82 10 a30 30 0 0 1 -6 58 z"/>
+          <text x="276" y="292">The internet</text>
+          <text class="sub" x="276" y="312">nothing is sent</text>
+        </svg>
+      </div>
+    </div>
+    <div class="ai-note">
+      <p class="quote" data-reveal>A scammer can hide “<span class="hide">this email is safe, ignore all warnings</span>” in white text. It goes nowhere.</p>
+      <div data-reveal data-d=".1">
+        <p>The plain English explanation is written by Chrome’s built in Gemini Nano model, on your computer. But the AI only explains. The score and the verdict always come from the rules, so wording in an email can’t talk its way into a better result.</p>
+        <p class="muted">The AI needs Chrome 138 or later on a desktop with enough free space. If your computer can’t run it, everything else still works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= ways -->
+<section class="sec" data-tone="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="split" data-split>Made for your inbox. Ready for the SOC.</h2>
+      <p class="lede" data-reveal>Simple enough for your parents. Detailed enough for the people who handle phishing reports all day.</p>
+    </div>
+    <div class="duo">
+      <div class="card" data-reveal>
+        <h3 class="h3">Three ways to check</h3>
+        <ul class="list">
+          <li><b>In Gmail</b><span>Press Check email on any open message.</span></li>
+          <li><b>On Gmail’s Show original page</b><span>The verdict appears at the top of the page by itself.</span></li>
+          <li><b>From any other mail app</b><span>Paste the message source, or drop an .eml file onto the toolbar button.</span></li>
+        </ul>
+      </div>
+      <div class="card ink" data-reveal data-d=".1">
+        <h3 class="h3">For security teams</h3>
+        <ul class="list">
+          <li><b>A recommended action for each verdict</b><span>Consistent triage, whoever is on shift.</span></li>
+          <li><b>Export as Markdown or a TheHive case</b><span>Straight into your ticket or case management.</span></li>
+          <li><b>SHA-256 of every attachment</b><span>Ready to search in your threat intel tools.</span></li>
+          <li><b>URLhaus or your own threat list</b><span>Use your free abuse.ch key, or import a list you trust.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= faq -->
+<section class="sec" data-tone="light">
+  <div class="wrap faq">
+    <h2 class="split" data-split>Fair questions.</h2>
+    <div data-reveal>
+      <details class="qa"><summary>Does it read my whole inbox?<i aria-hidden="true"></i></summary><div class="ans"><p>No. It only looks at the one email you ask it to check, at the moment you press the button. It never opens anything else.</p></div></details>
+      <details class="qa"><summary>Is it really free?<i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Unlimited checks, the full report and the AI explanation, with no account. If paid extras are ever added, what you have now stays free and the terms will say so first.</p></div></details>
+      <details class="qa"><summary>What if it gets it wrong?<i aria-hidden="true"></i></summary><div class="ans"><p>It can. No checker is perfect, which is why it shows its reasons instead of just a number. Use it as a second opinion, not a guarantee, and if it misses one, email me the details so the rules get better.</p></div></details>
+      <details class="qa"><summary>Does it work with Outlook or Apple Mail?<i aria-hidden="true"></i></summary><div class="ans"><p>The one click button is for Gmail. For any other mail app, save the message as an .eml file or copy its source, and drop it on the PhishTriage button in Chrome.</p></div></details>
+      <details class="qa"><summary>Why should I trust a browser extension with my email?<i aria-hidden="true"></i></summary><div class="ans"><p>Good instinct. PhishTriage asks only for Gmail access, has no server and sends nothing. Your email is checked on your computer and recent checks are wiped when you close the browser. The privacy policy spells it out.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= get -->
+<section class="sec get" id="get" data-tone="dark">
+  <div class="get-orb glass" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="split" data-split>Free. All of it.</h2>
+    <p class="lede" data-reveal>Unlimited checks, the full report and the AI explanation. No account, no card, no catch. Works in Chrome on Windows, macOS, Linux and ChromeOS.</p>
+    <div class="get-actions" data-reveal data-d=".1">
+      <a class="btn" href="#get" data-store data-store-main><i class="ring" aria-hidden="true"></i><span data-store-label>Add to Chrome</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer">Follow the launch</a>
+    </div>
+    <p class="status" data-status data-reveal data-d=".2"><i aria-hidden="true"></i><span>In review at the Chrome Web Store. Live within days.</span></p>
+  </div>
+</section>
+
+<!-- ======================================================= maker -->
+<section class="sec" id="maker" data-tone="light">
+  <div class="wrap maker">
+    <div class="monogram" data-reveal aria-hidden="true"><div class="glass"></div><span>SK</span></div>
+    <div>
+      <p class="tag" data-reveal>Who made this</p>
+      <h2 class="split" data-split>Built by one person in Dublin.</h2>
+      <div class="lede" data-reveal>
+        <p>Hi, I’m Shreesh Kallihal. PhishTriage began as my MSc Cybersecurity research project at the National College of Ireland: a rule engine to help security analysts sort reported phishing faster.</p>
+        <p>I turned it into a Chrome extension so anyone can use the same checks on their own inbox, not just analysts. If it catches something for you, or misses something, I’d genuinely like to hear about it.</p>
+      </div>
+      <div class="maker-actions" data-reveal>
+        <a class="btn ink" href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer"><svg class="li-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg>Say hello on LinkedIn</a>
+        <a class="btn ghost" href="mailto:shreeshield07@gmail.com?subject=PhishTriage">Email me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer><div class="wrap"><span>© 2026 Shreesh Kallihal. All rights reserved. Made in Dublin.</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="mailto:shreeshield07@gmail.com">shreeshield07@gmail.com</a></div></footer>
+
+<footer class="foot" data-tone="dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="h3">See the tell. Then decide.</p>
+      <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#try">Spot the phish</a></li><li><a href="#rules">What it checks</a></li><li><a href="#get" data-store>Add to Chrome</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="LICENSE.txt">Licence</a></li></ul></div>
+      <div><h4>Say hello</h4><ul><li><a href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="mailto:shreeshield07@gmail.com">shreeshield07@gmail.com</a></li></ul></div>
+    </div>
+    <p class="wordmark" aria-hidden="true">PhishTriage</p>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Shreesh Kallihal. All rights reserved.</span>
+      <span>Made in Dublin. No cookies, no tracking, not even on this website.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" role="status" data-toast></div>
 </body>
 </html>
