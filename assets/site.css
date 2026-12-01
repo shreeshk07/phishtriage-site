@@ -651,3 +651,6 @@ button.spot { border: 0; font: inherit; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .notfound-lede { margin-top: 28px; }
+
+.monogram .big-mark { position: relative; width: 46%; height: auto; color: var(--foam); }
+.monogram .big-mark circle { stroke: var(--foam); }
