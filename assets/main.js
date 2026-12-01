@@ -3,7 +3,7 @@
 
 // When PhishTriage is live, paste its Chrome Web Store link between the quotes.
 // Every "Add to Chrome" button on the site then points there.
-const STORE_URL = "";
+const STORE_URL = "https://chromewebstore.google.com/detail/gfbklmjfepdngamcgldplokmighlcfim";
 
 const LINKEDIN = "https://www.linkedin.com/in/shreeshk/";
 const $ = (s, r = document) => r.querySelector(s);
