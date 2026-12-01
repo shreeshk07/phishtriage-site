@@ -7,7 +7,7 @@ The website for PhishTriage. Plain HTML, CSS and JavaScript with no build step, 
 ## Links
 
 - Website: https://phishtriage.company
-- Chrome Web Store: https://chromewebstore.google.com/detail/gfbklmjfepdngamcgldplokmighlcfim
+- Chrome Web Store: https://chromewebstore.google.com/detail/phishtriage-phishing-emai/gfbklmjfepdngamcgldplokmighlcfim
 - Plans and pricing: https://phishtriage.company/#plans
 - Privacy policy: https://phishtriage.company/privacy.html
 - Terms of use: https://phishtriage.company/terms.html
