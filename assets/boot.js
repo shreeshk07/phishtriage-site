@@ -3,6 +3,12 @@
   var d = document.documentElement;
   d.classList.remove("no-js");
   d.classList.add("js");
+  // GitHub Pages can't send frame-ancestors, so refuse to be shown inside
+  // another site's frame (stops clickjacking around the buy buttons).
+  if (window.top !== window.self) {
+    d.classList.add("framed");
+    try { window.top.location.replace(window.location.href); } catch (e) { /* blocked: stay hidden */ }
+  }
   try {
     var home = /\/(index\.html)?$/.test(location.pathname);
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

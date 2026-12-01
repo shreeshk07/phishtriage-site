@@ -45,6 +45,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html.framed body { display: none !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -709,3 +710,126 @@ button.spot { border: 0; font: inherit; }
 #plans .muted, #website .muted { margin-top: 22px; }
 @media (max-width: 900px) { .trio { grid-template-columns: 1fr; } }
 .plan-offer { margin: -12px 0 20px; font-size: 14px; line-height: 1.45; color: var(--sonar); }
+
+/* ---------------------------------------------------------- plan cards, interactive */
+/* JS feeds --rx/--ry (tilt) and --mx/--my (spotlight) from the pointer. */
+.trio { perspective: 1200px; align-items: stretch; }
+.plan {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+  --lift: 0px; --sc: 1; --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%;
+  box-shadow: 0 1px 0 var(--ink-15), 0 24px 50px -44px rgba(11, 26, 51, .35);
+  transform: translateY(var(--lift)) scale(var(--sc)) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform .7s var(--ease), box-shadow .6s var(--ease), background-color .5s var(--ease), opacity .5s var(--ease), filter .5s var(--ease);
+}
+.js .plan[data-reveal] { transform: translateY(calc(var(--lift) + 36px)) scale(var(--sc)); }
+.js .plan[data-reveal].in { transform: translateY(var(--lift)) scale(var(--sc)) rotateX(var(--rx)) rotateY(var(--ry)); }
+.js .plan[data-reveal], .js .plan[data-reveal].in { transition: transform .7s var(--ease), box-shadow .6s var(--ease), background-color .5s var(--ease), opacity .9s var(--ease), filter .5s var(--ease); }
+.js .plan.tilting[data-reveal].in { transition: transform .12s linear, box-shadow .6s var(--ease), background-color .5s var(--ease), opacity .5s var(--ease); }
+.plan.tilting { transition: transform .12s linear, box-shadow .6s var(--ease), background-color .5s var(--ease), opacity .5s var(--ease); }
+.plan::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease);
+  background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in oklab, var(--sonar) 42%, transparent), transparent 62%);
+}
+.plan::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--sonar) 0%, transparent); transition: box-shadow .5s var(--ease);
+}
+.plan:hover, .plan:focus-within {
+  --lift: -12px; --sc: 1.025;
+  background-color: color-mix(in oklab, var(--sonar) 12%, #fff);
+  box-shadow: 0 50px 90px -46px rgba(11, 26, 51, .55), 0 0 60px -30px color-mix(in oklab, var(--sonar) 90%, transparent);
+}
+.plan:hover::before, .plan:focus-within::before { opacity: 1; }
+.plan:hover::after, .plan:focus-within::after { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--sonar) 85%, transparent); }
+.plan.ink { background-image: linear-gradient(165deg, color-mix(in oklab, var(--ink) 88%, var(--sonar)), var(--ink) 65%); }
+.plan.ink:hover, .plan.ink:focus-within {
+  background-color: var(--ink);
+  background-image: linear-gradient(165deg, color-mix(in oklab, var(--ink) 62%, var(--sonar)), color-mix(in oklab, var(--ink) 94%, var(--sonar)) 70%);
+}
+.plan.ink::before { background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in oklab, var(--sonar) 30%, transparent), transparent 62%); }
+/* the cards you are not looking at step back a little */
+.trio:has(.plan:hover) .plan:not(:hover) { opacity: .7; --sc: .97; filter: saturate(.8); }
+.trio:has(.plan:hover) .plan.ink:not(:hover) { opacity: .84; }
+.plan h3, .plan .plan-price { transition: transform .6s var(--ease), color .4s; transform-origin: left center; }
+.plan:hover .plan-price { transform: scale(1.06); }
+.plan:not(.ink):hover .plan-price b { color: var(--deep); }
+.plan.ink:hover .plan-price b { color: color-mix(in oklab, var(--sonar) 35%, var(--foam)); }
+.plan .plan-price b { transition: color .4s; }
+.plan:hover h3 { transform: translateX(4px); }
+.plan .list { flex: 1; align-content: start; }
+.plan .list li { transition: border-color .4s, transform .5s var(--ease); }
+.plan:hover .list li { border-color: color-mix(in oklab, var(--sonar) 70%, var(--ink-15)); }
+.plan .list li:hover { transform: translateX(6px); }
+.plan.ink:hover .list li { border-color: color-mix(in oklab, var(--sonar) 40%, transparent); }
+.plan-cta { margin-top: 28px; width: 100%; justify-content: center; position: relative; z-index: 1; }
+.plan-pill {
+  position: absolute; top: clamp(22px, 2.6vw, 36px); right: clamp(22px, 2.6vw, 36px); margin: 0;
+  padding: 5px 13px; border-radius: 99px; background: var(--sonar); color: var(--ink); font-size: 13px; font-weight: 700;
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--sonar) 60%, transparent); animation: pill 2.8s var(--ease) infinite;
+}
+@keyframes pill { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--sonar) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 14px color-mix(in oklab, var(--sonar) 0%, transparent); } }
+.plan.best { box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--sonar) 45%, transparent), 0 30px 70px -40px rgba(11, 26, 51, .6); }
+
+.btn.mint { --bg: var(--sonar); --fg: var(--ink); }
+.btn.mint::after { background: var(--foam); }
+.btn.mint:hover { color: var(--ink); }
+.plan:not(.ink) .btn.ghost.plan-cta::after { background: var(--ink); }
+.plan:not(.ink) .btn.ghost.plan-cta:hover { color: var(--foam); }
+.btn.ink.plan-cta::after { background: var(--sonar); }
+
+.plan-foot { margin-top: 26px; display: grid; gap: 6px; }
+.plan-foot .muted { margin: 0; max-width: 80ch; }
+.secure { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; font-size: 16px; }
+.secure svg { width: 16px; height: 16px; color: var(--tide); }
+
+/* ---------------------------------------------------------- site-wide feel */
+.btn { will-change: transform; box-shadow: 0 0 0 0 transparent; transition: transform .5s var(--ease), color .35s, box-shadow .5s var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(11, 26, 51, .55); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1.5px currentColor, 0 16px 30px -16px rgba(11, 26, 51, .45); }
+.btn:active { transform: translateY(0) scale(.97); transition-duration: .15s; }
+.btn[aria-disabled="true"]:hover { transform: none; box-shadow: none; }
+
+.duo .card { position: relative; }
+.duo .card, .js .duo .card[data-reveal] { transition: opacity 1s var(--ease) var(--d, 0s), transform .7s var(--ease), box-shadow .6s var(--ease), background-color .5s var(--ease); }
+.js .duo .card[data-reveal].in:hover { transform: translateY(-8px); }
+.duo .card:hover { transform: translateY(-8px); box-shadow: 0 40px 80px -48px rgba(11, 26, 51, .5); }
+.duo .card:not(.ink):hover { background-color: color-mix(in oklab, var(--sonar) 10%, #fff); }
+.step { box-shadow: 0 1px 0 var(--ink-15); transition: transform .7s var(--ease), box-shadow .6s var(--ease); }
+.step:hover { box-shadow: 0 36px 70px -44px rgba(11, 26, 51, .5); }
+.step:hover .step-n { color: var(--tide); }
+.step-n { transition: color .5s var(--ease); }
+.tab { transition: background .4s, color .4s, box-shadow .4s, transform .5s var(--ease); }
+.tab:hover { transform: translateY(-2px); }
+.privacy li { transition: padding-left .5s var(--ease); }
+.privacy li:hover { padding-left: 10px; }
+.qa summary { transition: color .3s; }
+.qa summary:hover { color: var(--tide); }
+.qa summary:hover i { transform: rotate(90deg); }
+.qa[open] summary:hover i { transform: rotate(180deg); }
+
+.foot ul a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .3s, background-size .5s var(--ease); padding-bottom: 2px; }
+.foot ul a:hover { background-size: 100% 1px; }
+
+/* reading progress, a thin sonar line */
+.progress { position: fixed; left: 0; top: 0; z-index: 120; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--sonar), color-mix(in oklab, var(--sonar) 60%, var(--foam))); pointer-events: none; }
+
+/* legal pages: the section you are reading lights up */
+.legal aside a { position: relative; transition: color .3s, transform .4s var(--ease); }
+.legal aside a::before { content: ""; position: absolute; left: -16px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--sonar); transform: scale(0); transition: transform .4s var(--ease); }
+.legal aside a:hover { transform: translateX(4px); }
+.legal aside a.here { color: var(--ink); font-weight: 600; }
+.legal aside a.here::before { transform: scale(1); }
+
+@media (hover: none) {
+  .plan:hover, .js .plan[data-reveal].in:hover, .js .duo .card[data-reveal].in:hover, .step:hover { --lift: 0px; --sc: 1; transform: none; }
+  .trio:has(.plan:hover) .plan:not(:hover) { opacity: 1; --sc: 1; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan, .plan:hover, .js .plan[data-reveal] { transform: none !important; }
+  .plan-pill { animation: none; }
+  .trio:has(.plan:hover) .plan:not(:hover) { opacity: 1; filter: none; }
+}
+.js .step[data-reveal] { transition: opacity 1s var(--ease) var(--d, 0s), transform .9s var(--ease), box-shadow .6s var(--ease); }
+.js .step[data-reveal].in:hover { transform: translateY(-8px); }
+@media (hover: none) { .js .step[data-reveal].in:hover { transform: none; } }

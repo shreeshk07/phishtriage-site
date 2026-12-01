@@ -259,6 +259,7 @@ function onScroll() {
     updateHead();
     updateFill(vh);
     updateFacts(vh);
+    updateProgress();
     ticking = false;
   });
 }
@@ -398,6 +399,78 @@ onScroll();
       show(tabs[(i + k + tabs.length) % tabs.length], true);
     });
   });
+})();
+
+// ------------------------------------------------------------ plan cards
+// Checkout links are fixed in the HTML and only ever point at Polar's own
+// checkout. This guard refuses anything else, so a tampered link can't send
+// someone to a lookalike payment page.
+const CHECKOUT_HOSTS = new Set(["buy.polar.sh", "polar.sh"]);
+function safeCheckout(href) {
+  try { const u = new URL(href); return u.protocol === "https:" && CHECKOUT_HOSTS.has(u.hostname); } catch (e) { return false; }
+}
+(function plans() {
+  const cards = $$("[data-tilt]");
+  if (!cards.length) return;
+  $$("[data-checkout]").forEach((a) => {
+    if (!safeCheckout(a.href)) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); }
+    a.addEventListener("click", (e) => { if (!safeCheckout(a.href)) e.preventDefault(); });
+  });
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  cards.forEach((card) => {
+    const cta = $(".plan-cta", card);
+    // The whole card picks the plan, unless you are selecting text or pressing a link.
+    card.addEventListener("click", (e) => {
+      if (!cta || e.target.closest("a, button")) return;
+      const sel = window.getSelection && String(window.getSelection());
+      if (sel) return;
+      cta.click();
+    });
+    if (!fine || reduced) return;
+    let raf = 0, px = 0, py = 0;
+    const paint = () => {
+      raf = 0;
+      const b = card.getBoundingClientRect();
+      const x = clamp((px - b.left) / b.width), y = clamp((py - b.top) / b.height);
+      card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      card.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
+      card.style.setProperty("--rx", `${((0.5 - y) * 6).toFixed(2)}deg`);
+    };
+    card.addEventListener("pointerenter", () => { card.classList.add("tilting"); });
+    card.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(paint); });
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("tilting");
+      if (raf) cancelAnimationFrame(raf), raf = 0;
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  });
+})();
+
+// ------------------------------------------------------------ reading progress
+const bar = document.createElement("div");
+bar.className = "progress";
+bar.setAttribute("aria-hidden", "true");
+document.body.appendChild(bar);
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.setProperty("--p", max > 0 ? clamp(window.scrollY / max).toFixed(4) : "0");
+}
+
+// ------------------------------------------------------------ legal pages: where am I
+(function spy() {
+  const links = $$(".legal aside a[href^='#']");
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  const byId = new Map(links.map((a) => [decodeURIComponent(a.getAttribute("href").slice(1)), a]));
+  const seen = new Map();
+  const ob = new IntersectionObserver((entries) => {
+    entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+    const first = [...byId.keys()].find((id) => seen.get(id));
+    if (!first) return;
+    links.forEach((a) => a.classList.toggle("here", a === byId.get(first)));
+  }, { rootMargin: "-100px 0px -55% 0px" });
+  byId.forEach((a, id) => { const h = document.getElementById(id); if (h) ob.observe(h); });
 })();
 
 // ------------------------------------------------------------ toast
