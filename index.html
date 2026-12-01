@@ -29,7 +29,7 @@
 <script src="assets/boot.js"></script>
 <script src="assets/main.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PhishTriage","applicationCategory":"SecurityApplication","operatingSystem":"Chrome (Windows, macOS, Linux, ChromeOS)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://phishtriage.company/","author":{"@type":"Person","name":"Shreesh Kallihal","url":"https://www.linkedin.com/in/shreeshk/"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PhishTriage","applicationCategory":"SecurityApplication","operatingSystem":"Chrome (Windows, macOS, Linux, ChromeOS)","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"4.99","priceCurrency":"EUR","url":"https://phishtriage.company/#plans"},{"@type":"Offer","name":"Pro Max","price":"18.99","priceCurrency":"EUR","url":"https://phishtriage.company/#plans"}],"url":"https://phishtriage.company/","author":{"@type":"Person","name":"Shreesh Kallihal","url":"https://www.linkedin.com/in/shreeshk/"}}
 </script>
 </head>
 <body>
@@ -393,8 +393,8 @@
       <h2 class="split" data-split>Start free. Pay only if you need more.</h2>
       <p class="lede" data-reveal>Every plan checks on your computer. A check is one email or one website, and looking at the same one again in the same week or month is not counted.</p>
     </div>
-    <div class="trio">
-      <div class="card" data-reveal>
+    <div class="trio" data-plans>
+      <article class="card plan" data-reveal data-tilt>
         <h3 class="h3">Free</h3>
         <p class="plan-price"><b>€0</b><span>forever</span></p>
         <ul class="list">
@@ -402,8 +402,9 @@
           <li><b>Risky links marked in Gmail</b><span>With a plain what to do now.</span></li>
           <li><b>One line AI summary</b><span>Written on your computer.</span></li>
         </ul>
-      </div>
-      <div class="card" data-reveal data-d=".05">
+        <a class="btn ghost plan-cta" href="#get" data-store aria-label="Add PhishTriage to Chrome for free">Add to Chrome</a>
+      </article>
+      <article class="card plan" data-reveal data-d=".05" data-tilt>
         <h3 class="h3">Pro</h3>
         <p class="plan-price"><b>€4.99</b><span>a month</span></p>
         <ul class="list">
@@ -411,8 +412,10 @@
           <li><b>Is this website safe?</b><span>A safety score for any page or link, plus the always-on badge.</span></li>
           <li><b>Full AI explanation</b><span>For every email and website.</span></li>
         </ul>
-      </div>
-      <div class="card ink" data-reveal data-d=".1">
+        <a class="btn ink plan-cta" href="https://buy.polar.sh/polar_cl_ksvmp5nj45fV1wtWJAwAY0jQqXuQEkcI4mbeV3onGNS" data-checkout="pro" target="_blank" rel="noopener noreferrer" aria-label="Get Pro for €4.99 a month, opens Polar checkout">Get Pro</a>
+      </article>
+      <article class="card ink plan best" data-reveal data-d=".1" data-tilt>
+        <p class="plan-pill">Best value</p>
         <h3 class="h3">Pro Max</h3>
         <p class="plan-price"><b>€18.99</b><span>a year</span></p>
         <p class="plan-offer">Launch price until 31 January 2027, then €29.99 a year. Join before then and keep €18.99 for as long as you stay.</p>
@@ -421,9 +424,13 @@
           <li><b>Everything in Pro</b><span>And new Pro features as they are added.</span></li>
           <li><b>About €1.58 a month</b><span>Paid once a year.</span></li>
         </ul>
-      </div>
+        <a class="btn plan-cta mint" href="https://buy.polar.sh/polar_cl_hJMfiKs4lU1IJfx9xsvfBgtghcp20bTOlWHED1ntdOs" data-checkout="promax" target="_blank" rel="noopener noreferrer" aria-label="Get Pro Max for €18.99 a year, opens Polar checkout">Get Pro Max</a>
+      </article>
     </div>
-    <p class="muted" data-reveal>Pro and Pro Max arrive with the next update of the extension. Prices include VAT in the EU and UK. Payments are handled by Polar. 14 day refund, no questions asked. Cancel any time.</p>
+    <div class="plan-foot" data-reveal>
+      <p class="secure"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/></svg>Secure checkout on polar.sh. PhishTriage never sees your card.</p>
+      <p class="muted">Your licence key arrives by email straight after payment. Paste it into PhishTriage Settings to unlock your plan. Pro and Pro Max need version 1.3.0 of the extension. Prices include VAT in the EU and UK. Payments are handled by Polar, the seller of record. 14 day refund, no questions asked. Cancel any time.</p>
+    </div>
   </div>
 </section>
 
@@ -447,12 +454,12 @@
   <div class="get-orb glass" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="split" data-split>Try it free.</h2>
-    <p class="lede" data-reveal>10 checks a week, no account, no card. Upgrade from inside the extension if you want website checks or more. Works in Chrome on Windows, macOS, Linux and ChromeOS.</p>
+    <p class="lede" data-reveal>10 checks a week, no account, no card. Upgrade above or from inside the extension when you want website checks or more. Works in Chrome on Windows, macOS, Linux and ChromeOS.</p>
     <div class="get-actions" data-reveal data-d=".1">
       <a class="btn" href="#get" data-store data-store-main><i class="ring" aria-hidden="true"></i><span data-store-label>Add to Chrome</span></a>
       <a class="btn ghost" href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer">Follow the launch</a>
     </div>
-    <p class="status" data-status data-reveal data-d=".2"><i aria-hidden="true"></i><span>In review at the Chrome Web Store. Live within days.</span></p>
+    <p class="status" data-status data-reveal data-d=".2"><i aria-hidden="true"></i><span>Live on the Chrome Web Store.</span></p>
   </div>
 </section>
 
