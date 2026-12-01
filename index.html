@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PhishTriage | See the tell in every phishing email</title>
-<meta name="description" content="PhishTriage is a free Chrome extension that checks the email open in Gmail for phishing, shows you the reasons in plain words, and never sends your email anywhere.">
+<meta name="description" content="PhishTriage is a Chrome extension that checks the email open in Gmail, and the website you are on, for phishing. It shows the reasons in plain words and never sends your email or browsing anywhere. Free to start.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0b1a33">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PhishTriage">
 <meta property="og:title" content="PhishTriage: see the tell in every phishing email">
-<meta property="og:description" content="A free Chrome extension for Gmail. 27 rules you can read, one click, and your email never leaves your computer.">
+<meta property="og:description" content="A Chrome extension for Gmail and the web. Rules you can read, one click, and nothing leaves your computer. Free to start.">
 <meta property="og:url" content="https://phishtriage.company/">
 <meta property="og:image" content="https://phishtriage.company/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -60,6 +60,8 @@
       <a href="#how" data-close>How it works <small>four steps</small></a>
       <a href="#try" data-close>Spot the phish <small>a quick game</small></a>
       <a href="#rules" data-close>What it checks</a>
+      <a href="#website" data-close>Website check <small>Pro</small></a>
+      <a href="#plans" data-close>Plans</a>
       <a href="#private" data-close>Privacy</a>
       <a href="#maker" data-close>Contact</a>
     </nav>
@@ -79,7 +81,7 @@
   <svg class="hero-rings" viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="38"/><circle cx="62" cy="44" r="27"/><circle cx="44" cy="58" r="18"/></g></svg>
   <div class="wrap hero-grid">
     <div>
-      <p class="tag" data-reveal>Free Chrome extension for Gmail</p>
+      <p class="tag" data-reveal>Chrome extension for Gmail and the web. Free to start</p>
       <h1 class="split" data-split><span class="line">Every phish has a tell.</span> <span class="line">We show you where.</span></h1>
       <p class="lede" data-reveal data-d=".35">PhishTriage reads the email you have open, finds the warning signs a scammer hopes you’ll miss, and tells you in plain words whether to trust it. All of it happens on your own computer.</p>
       <div class="hero-cta" data-reveal data-d=".5">
@@ -133,7 +135,7 @@
     <div class="wrap facts-grid">
       <div class="facts-lens-wrap">
         <div class="facts-lens glass" data-facts-lens><i class="sheen"></i></div>
-        <div class="facts-num" aria-hidden="true"><span class="on"><b>27</b><small>rules</small></span><span><b>1</b><small>click</small></span><span><b>0</b><small>servers</small></span><span><b>€0</b><small>to use</small></span></div>
+        <div class="facts-num" aria-hidden="true"><span class="on"><b>27</b><small>rules</small></span><span><b>1</b><small>click</small></span><span><b>0</b><small>servers</small></span><span><b>€0</b><small>to start</small></span></div>
       </div>
       <div>
         <h2 class="split" data-split>Small numbers, on purpose.</h2>
@@ -141,7 +143,7 @@
           <li class="on"><b>27 rules you can read</b><span>Every warning names exactly what it found. No mystery score, no black box.</span></li>
           <li><b>1 click, inside Gmail</b><span>Open an email, press Check email, and the answer slides in beside it in about a second.</span></li>
           <li><b>0 servers</b><span>There’s nowhere for your email to go. The checks and the AI explanation run on your computer.</span></li>
-          <li><b>€0, no limit, no account</b><span>Check as many emails as you like. Nothing to sign up for.</span></li>
+          <li><b>€0 to start, no account</b><span>10 free email checks a week. Nothing to sign up for. Pro adds the website check.</span></li>
         </ol>
         <div class="facts-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
@@ -353,13 +355,86 @@
   </div>
 </section>
 
+<!-- ======================================================= website check -->
+<section class="sec" id="website" data-tone="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="split" data-split>Is this website safe?</h2>
+      <p class="lede" data-reveal>Open any page, press the PhishTriage button, and get a safety score from 1 to 100, a verdict and the reasons, in plain words. Or switch on the always-on badge and every site you visit is checked for you.</p>
+    </div>
+    <div class="duo">
+      <div class="card" data-reveal>
+        <h3 class="h3">What it looks at</h3>
+        <ul class="list">
+          <li><b>The address</b><span>Lookalike names, fake brand names, odd endings, hidden characters, raw IP addresses and link shorteners.</span></li>
+          <li><b>The page you have open</b><span>A login form that sends your password to a different site, hidden frames, automatic redirects, card fields on an odd address.</span></li>
+          <li><b>A known threat list</b><span>Optional. Use your free abuse.ch key and addresses are matched on your computer.</span></li>
+          <li><b>An AI explanation</b><span>Chrome’s built-in AI describes the page in plain words, on your computer. The score always comes from the rules.</span></li>
+        </ul>
+      </div>
+      <div class="card ink" data-reveal data-d=".1">
+        <h3 class="h3">Nothing leaves your computer</h3>
+        <ul class="list">
+          <li><b>No address is sent anywhere</b><span>The verdict is worked out in the extension. There is no server to send it to.</span></li>
+          <li><b>Only when you ask</b><span>PhishTriage reads a page only after you click its button, or on every site if you turn on the always-on badge yourself.</span></li>
+          <li><b>Or paste a link</b><span>Check a link from a message without opening it. It is judged by its address alone.</span></li>
+          <li><b>Always-on badge</b><span>A small badge on every site shows how safe it looks, and risky links warn you when you point at them.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" data-reveal>Website checks are part of Pro and Pro Max and arrive with the next update of the extension. A high safety score means no warning signs were found, not that a site is guaranteed safe.</p>
+  </div>
+</section>
+
+<!-- ======================================================= plans -->
+<section class="sec" id="plans" data-tone="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="split" data-split>Start free. Pay only if you need more.</h2>
+      <p class="lede" data-reveal>Every plan checks on your computer. A check is one email or one website, and looking at the same one again in the same week or month is not counted.</p>
+    </div>
+    <div class="trio">
+      <div class="card" data-reveal>
+        <h3 class="h3">Free</h3>
+        <p class="plan-price"><b>€0</b><span>forever</span></p>
+        <ul class="list">
+          <li><b>10 checks a week</b><span>Email checks with the full verdict and report.</span></li>
+          <li><b>Risky links marked in Gmail</b><span>With a plain what to do now.</span></li>
+          <li><b>One line AI summary</b><span>Written on your computer.</span></li>
+        </ul>
+      </div>
+      <div class="card" data-reveal data-d=".05">
+        <h3 class="h3">Pro</h3>
+        <p class="plan-price"><b>€4.99</b><span>a month</span></p>
+        <ul class="list">
+          <li><b>100 checks a month</b><span>Emails and websites.</span></li>
+          <li><b>Is this website safe?</b><span>A safety score for any page or link, plus the always-on badge.</span></li>
+          <li><b>Full AI explanation</b><span>For every email and website.</span></li>
+        </ul>
+      </div>
+      <div class="card ink" data-reveal data-d=".1">
+        <h3 class="h3">Pro Max</h3>
+        <p class="plan-price"><b>€18.99</b><span>a year</span></p>
+        <p class="plan-offer">Launch price until 31 January 2027, then €29.99 a year. Join before then and keep €18.99 for as long as you stay.</p>
+        <ul class="list">
+          <li><b>No limit</b><span>Unlimited email and website checks.</span></li>
+          <li><b>Everything in Pro</b><span>And new Pro features as they are added.</span></li>
+          <li><b>About €1.58 a month</b><span>Paid once a year.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" data-reveal>Pro and Pro Max arrive with the next update of the extension. Prices include VAT in the EU and UK. Payments are handled by Polar. 14 day refund, no questions asked. Cancel any time.</p>
+  </div>
+</section>
+
 <!-- ======================================================= faq -->
 <section class="sec" data-tone="light">
   <div class="wrap faq">
     <h2 class="split" data-split>Fair questions.</h2>
     <div data-reveal>
       <details class="qa"><summary>Does it read my whole inbox?<i aria-hidden="true"></i></summary><div class="ans"><p>No. It only looks at the one email you ask it to check, at the moment you press the button. It never opens anything else.</p></div></details>
-      <details class="qa"><summary>Is it really free?<i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Unlimited checks, the full report and the AI explanation, with no account. If paid extras are ever added, what you have now stays free and the terms will say so first.</p></div></details>
+      <details class="qa"><summary>Is it really free?<i aria-hidden="true"></i></summary><div class="ans"><p>You can use it for free, with no account: 10 email checks a week, the full verdict and report. Pro (€4.99 a month) adds website checks and 100 checks a month. Pro Max has no limit, at a launch price of €18.99 a year until 31 January 2027 (then €29.99). Every check runs on your computer on every plan.</p></div></details>
+      <details class="qa"><summary>Does the website check send the sites I visit anywhere?<i aria-hidden="true"></i></summary><div class="ans"><p>No. The address and a few facts about the page are read only after you click the PhishTriage button, and the verdict is worked out in the extension. Nothing is sent to a server, because there is no server.</p></div></details>
       <details class="qa"><summary>What if it gets it wrong?<i aria-hidden="true"></i></summary><div class="ans"><p>It can. No checker is perfect, which is why it shows its reasons instead of just a number. Use it as a second opinion, not a guarantee, and if it misses one, email me the details so the rules get better.</p></div></details>
       <details class="qa"><summary>Does it work with Outlook or Apple Mail?<i aria-hidden="true"></i></summary><div class="ans"><p>The one click button is for Gmail. For any other mail app, save the message as an .eml file or copy its source, and drop it on the PhishTriage button in Chrome.</p></div></details>
       <details class="qa"><summary>Why should I trust a browser extension with my email?<i aria-hidden="true"></i></summary><div class="ans"><p>Good instinct. PhishTriage asks only for Gmail access, has no server and sends nothing. Your email is checked on your computer and recent checks are wiped when you close the browser. The privacy policy spells it out.</p></div></details>
@@ -371,8 +446,8 @@
 <section class="sec get" id="get" data-tone="dark">
   <div class="get-orb glass" aria-hidden="true"></div>
   <div class="wrap">
-    <h2 class="split" data-split>Free. All of it.</h2>
-    <p class="lede" data-reveal>Unlimited checks, the full report and the AI explanation. No account, no card, no catch. Works in Chrome on Windows, macOS, Linux and ChromeOS.</p>
+    <h2 class="split" data-split>Try it free.</h2>
+    <p class="lede" data-reveal>10 checks a week, no account, no card. Upgrade from inside the extension if you want website checks or more. Works in Chrome on Windows, macOS, Linux and ChromeOS.</p>
     <div class="get-actions" data-reveal data-d=".1">
       <a class="btn" href="#get" data-store data-store-main><i class="ring" aria-hidden="true"></i><span data-store-label>Add to Chrome</span></a>
       <a class="btn ghost" href="https://www.linkedin.com/in/shreeshk/" target="_blank" rel="noopener noreferrer">Follow the launch</a>

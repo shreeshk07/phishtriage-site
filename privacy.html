@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PhishTriage privacy policy</title>
-<meta name="description" content="How PhishTriage handles your data: your email is checked on your computer and never sent anywhere.">
+<meta name="description" content="How PhishTriage handles your data: emails and websites are checked on your computer and never sent anywhere.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0b1a33">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PhishTriage">
 <meta property="og:title" content="PhishTriage privacy policy">
-<meta property="og:description" content="A free Chrome extension for Gmail. 27 rules you can read, one click, and your email never leaves your computer.">
+<meta property="og:description" content="A Chrome extension for Gmail and the web. Rules you can read, one click, and nothing leaves your computer. Free to start.">
 <meta property="og:url" content="https://phishtriage.company/privacy.html">
 <meta property="og:image" content="https://phishtriage.company/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -64,61 +64,67 @@
 <section class="legal-hero" data-tone="dark">
   <div class="wrap">
     <h1 class="split" data-split>Privacy policy</h1>
-    <p data-reveal>Last updated: 30 November 2026</p>
+    <p data-reveal>Last updated: 1 December 2026</p>
   </div>
 </section>
 <section class="legal" data-tone="light">
   <div class="wrap">
     <aside aria-label="On this page"><nav aria-label="Sections"><a href="#what-phishtriage-reads">What PhishTriage reads</a>
 <a href="#what-phishtriage-sends">What PhishTriage sends</a>
+<a href="#buying-a-plan">Buying a plan</a>
 <a href="#ai-explanations">AI explanations</a>
 <a href="#what-phishtriage-stores">What PhishTriage stores</a>
 <a href="#who-is-responsible-for-what">Who is responsible for what</a>
 <a href="#sharing">Sharing</a>
 <a href="#your-choices">Your choices</a>
 <a href="#chrome-web-store-user-data-policy">Chrome Web Store user data policy</a>
-<a href="#if-paid-features-are-added">If paid features are added</a>
 <a href="#this-website">This website</a>
 <a href="#contact">Contact</a></nav></aside>
     <article>
-<p>PhishTriage is a browser extension that checks emails for phishing. It is free to use. It is built so that your email never leaves your computer.</p>
+<p>PhishTriage is a browser extension that checks emails and websites for phishing. It has a free plan and two optional paid plans, Pro and Pro Max. It is built so that your email, and the websites you visit, never leave your computer, on any plan.</p>
 <h2 id="what-phishtriage-reads">What PhishTriage reads</h2>
 <ul>
 <li>The source of an email you paste or drop into the PhishTriage window.</li>
 <li>In Gmail, when you click <strong>Check email</strong>: the original source of the email you have open. PhishTriage downloads it from Gmail with your existing Gmail session, the same file Gmail’s "Download message" gives you.</li>
 <li>In Gmail, on the <strong>Show original</strong> page you open: the message shown on that page.</li>
+<li>Website check (Pro and Pro Max): when you press <strong>Check this website</strong>, the address of the tab you have open and a few facts about that page, which are its title, whether it has a password or card field, where its forms send data, whether it has hidden frames and whether it redirects automatically. Chrome only lets PhishTriage do this after you click the PhishTriage toolbar button, and only for that one tab. If you paste a link into the website tab, only that link is read.</li>
+<li>Always-on website badge (Pro and Pro Max, off until you turn it on): Chrome asks your permission to let PhishTriage read websites. PhishTriage then reads the same few facts on each page you open, and the address of a link when you point at it, to show the badge and link warnings. This happens on your computer and nothing is stored or sent. Turning the badge off removes the permission.</li>
 </ul>
-<p>PhishTriage does not read your inbox, other emails, contacts or browsing history.</p>
+<p>PhishTriage does not read your inbox, other emails, contacts, other tabs or your browsing history.</p>
 <h2 id="what-phishtriage-sends">What PhishTriage sends</h2>
-<p>Nothing about your email, and nothing about your browsing. Every check, including the optional AI explanation, runs on your computer. PhishTriage has no server, no account, no analytics, no tracking and no advertising.</p>
-<p>There is one optional network request, and it is off until you choose it:</p>
+<p>Nothing about your email, and nothing about the websites you visit. Every check, including the optional AI explanation, runs on your computer. PhishTriage has no server, no account, no analytics, no tracking and no advertising.</p>
+<p>There are two optional network requests, and both are off until you choose them:</p>
 <ol>
-<li><strong>URLhaus (optional).</strong> If you turn on automatic URLhaus updates in Settings, PhishTriage downloads abuse.ch’s public list of malware links every 6 hours. That request contains only the Auth-Key you entered and goes only to <code>urlhaus-api.abuse.ch</code>.</li>
+<li><strong>Licence check (Pro and Pro Max only).</strong> If you buy a plan and enter your licence key in Settings, Chrome first asks your permission to let PhishTriage contact <code>api.polar.sh</code>. PhishTriage then sends Polar three things: the licence key, a random label for this install (for example "Chrome 3f9a1c2e") and PhishTriage’s Polar organisation ID. It does this when you enter the key and then about every 3 days. No email text, address, link or browsing data is included. Like any website, Polar can see your IP address.</li>
+<li><strong>URLhaus (optional).</strong> If you turn on automatic URLhaus updates in Settings, PhishTriage downloads abuse.ch’s public list of malware links every 6 hours. That request contains only the Auth-Key you entered and goes only to <code>urlhaus-api.abuse.ch</code>. The list is downloaded to your computer and addresses are matched against it there, so the websites you check are not sent to abuse.ch.</li>
 </ol>
+<h2 id="buying-a-plan">Buying a plan</h2>
+<p>Payments are handled by Polar, which is the seller of record for Pro and Pro Max. Polar collects your payment details, email address, billing country and the tax information it needs, and Polar’s own privacy policy applies to that data (<a href="https://polar.sh/legal/privacy">polar.sh/legal/privacy</a>). The developer never receives your card details. The developer can see the order details Polar shows in its dashboard, such as your email address, country and amount paid, and uses them only to give support and process refunds.</p>
 <h2 id="ai-explanations">AI explanations</h2>
-<p>The AI explanation uses Chrome’s built-in Gemini Nano model. Chrome downloads that model and runs it on your computer. PhishTriage gives it the text of the email you are checking and shows what it writes, and nothing is sent to any server. The AI only explains. It cannot change the score or the verdict, which always come from the rules.</p>
+<p>The AI explanation uses Chrome’s built-in Gemini Nano model. Chrome downloads that model and runs it on your computer. PhishTriage gives it the text of the email you are checking, or the title and the first part of the text of a website you check, and shows what it writes. Nothing is sent to any server, and the website text is kept only in memory for a few minutes. The AI only explains. It cannot change the score or the verdict, which always come from the rules.</p>
 <h2 id="what-phishtriage-stores">What PhishTriage stores</h2>
 <ul>
-<li>On your device, in the browser’s extension storage: your settings, the threat lists you import or download, your URLhaus Auth-Key if you enter one. These are deleted when you remove the extension.</li>
-<li>In memory only: your recent checks and their reports. They are cleared when you close the browser, or earlier if you choose <strong>Clear recent checks</strong>.</li>
+<li>On your device, in the browser’s extension storage: your settings, the threat lists you import or download, your URLhaus Auth-Key if you enter one, and your licence key and activation ID if you unlock a paid plan. These are deleted when you remove the extension.</li>
+<li>A check counter. To count your checks, PhishTriage keeps the week or month and a short code (the first part of a SHA-256 hash) for each email or website you checked in that period. The code cannot be turned back into the email or the address, and the list starts again each week (Free) or month (Pro).</li>
+<li>In memory only: your recent checks and their reports, and a list of recent websites with only the website name, the verdict and the time. They are cleared when you close the browser, or earlier if you choose <strong>Clear</strong>.</li>
 </ul>
 <h2 id="who-is-responsible-for-what">Who is responsible for what</h2>
 <ul>
+<li><strong>Polar</strong> is responsible for the data it collects when you buy a plan, such as payment details, billing country and tax records, and for the licence key service. Its privacy policy applies to that data.</li>
 <li><strong>The developer</strong> (Shreesh Kallihal, Dublin, Ireland) is responsible for the extension itself and for the small amount of data the developer receives directly, such as a support email you send.</li>
-<li><strong>Why this data is used.</strong> The optional URLhaus request only starts after you give Chrome’s permission. Support emails are used to answer you and are kept only as long as needed to help you.</li>
+<li><strong>Why this data is used.</strong> Checking a licence key, so that a paid plan works and keys are not shared beyond their limit, is needed to provide the plan you bought. The optional licence and URLhaus requests only start after you give Chrome’s permission. Support emails are used to answer you and are kept only as long as needed to help you and to handle any refund.</li>
 </ul>
 <h2 id="sharing">Sharing</h2>
-<p>PhishTriage does not sell, share or transfer your data to anyone. The only outside service involved is abuse.ch, and only if you turn on the URLhaus list, as described above.</p>
+<p>PhishTriage does not sell, share or transfer your data to anyone. The only outside services involved are Polar (for buying and unlocking a plan) and, if you turn it on, abuse.ch (for the URLhaus list), as described above.</p>
 <h2 id="your-choices">Your choices</h2>
 <ul>
+<li>Press <strong>Remove key</strong> in Settings to free the key and clear it from this computer.</li>
 <li>Remove the extension to delete everything it stored.</li>
-<li>To ask about, correct or delete the little personal data the developer holds (for example a support email you sent), write to the address below.</li>
+<li>To ask about, correct or delete the little personal data the developer holds (for example a support email you sent), write to the address below. Refunds and purchase records are handled by Polar.</li>
 <li>If you are in the EU you can complain to your data protection authority. In Ireland that is the Data Protection Commission (dataprotection.ie).</li>
 </ul>
 <h2 id="chrome-web-store-user-data-policy">Chrome Web Store user data policy</h2>
 <p>The use of information received through this extension adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
-<h2 id="if-paid-features-are-added">If paid features are added</h2>
-<p>If a paid plan is ever added, this policy will be updated before it goes live, and the new data it involves (such as a licence key checked with the payment provider) will be explained here first.</p>
 <h2 id="this-website">This website</h2>
 <p>phishtriage.company has no cookies, no analytics and no trackers, and it loads nothing from other websites. Like any website, the company that hosts it receives your IP address and basic browser details so it can deliver the page and keep it secure, under its own privacy policy. The developer does not receive or keep that data.</p>
 <h2 id="contact">Contact</h2>
