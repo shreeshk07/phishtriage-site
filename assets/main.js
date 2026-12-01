@@ -117,10 +117,11 @@ function updateHead() {
     if (r.top <= probe && r.bottom > probe) { tone = s.dataset.tone; break; }
   }
   head.classList.toggle("tone-light", tone === "light");
-  if (!document.body.classList.contains("menu-open")) {
-    head.classList.toggle("away", y > lastY && y > 240);
+  const dy = y - lastY;
+  if (Math.abs(dy) > 10 || y < 240) {
+    if (!document.body.classList.contains("menu-open")) head.classList.toggle("away", dy > 0 && y > 240);
+    lastY = y;
   }
-  lastY = y;
 }
 
 const menuBtn = $("[data-menu-btn]");
@@ -224,25 +225,28 @@ function showFact(i) {
   factNums.forEach((n, j) => { n.classList.toggle("on", j === i); n.classList.toggle("gone", j < i); });
   factItems.forEach((li, j) => li.classList.toggle("on", j === i));
 }
-function updateFacts(vh) {
-  if (!facts) return;
-  if (window.innerWidth <= 900) return;
-  const r = facts.getBoundingClientRect();
-  const p = clamp(-r.top / (r.height - vh));
+// Scroll sets a target; the lens eases towards it every frame, so a wheel
+// notch or a quick swipe never makes it jump.
+let fTarget = 0, fCur = 0, fRaf = 0;
+function applyFacts(p) {
   const m = reduced ? 0 : 0.5 - 0.5 * Math.cos(p * Math.PI * 2);
-  if (factsLens) factsLens.style.setProperty("--m", m.toFixed(3));
-  factBars.forEach((b, j) => b.style.setProperty("--p", clamp(p * 4 - j).toFixed(3)));
+  if (factsLens) factsLens.style.setProperty("--m", m.toFixed(4));
+  factBars.forEach((b, j) => b.style.setProperty("--p", clamp(p * 4 - j).toFixed(4)));
   showFact(Math.min(3, Math.floor(p * 4)));
 }
-// On small screens the section is not sticky, so the numbers cycle on their own.
-if (facts && "IntersectionObserver" in window) {
-  let timer = 0;
-  new IntersectionObserver(([e]) => {
-    clearInterval(timer);
-    if (e.isIntersecting && window.innerWidth <= 900 && !reduced) {
-      timer = setInterval(() => showFact((factIdx + 1) % 4), 2200);
-    }
-  }, { threshold: 0.3 }).observe(facts);
+function factsFrame() {
+  fCur += (fTarget - fCur) * 0.12;
+  if (Math.abs(fTarget - fCur) < 0.0004) fCur = fTarget;
+  applyFacts(fCur);
+  fRaf = fCur === fTarget ? 0 : requestAnimationFrame(factsFrame);
+}
+function updateFacts(vh) {
+  if (!facts) return;
+  const r = facts.getBoundingClientRect();
+  fTarget = clamp(-r.top / Math.max(1, r.height - vh));
+  const near = r.top < vh * 1.5 && r.bottom > -vh * 0.5;
+  if (reduced || !near) { fCur = fTarget; applyFacts(fCur); return; }
+  if (!fRaf) fRaf = requestAnimationFrame(factsFrame);
 }
 
 // ------------------------------------------------------------ one scroll loop
